@@ -53,7 +53,7 @@ export default function Skills() {
               >
                 {group.category}
               </div>
-              <div className="text-sm leading-relaxed" style={{ color: "#aaaaaa" }}>
+              <div className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
                 {group.items.join("  ·  ")}
               </div>
             </motion.div>

@@ -30,7 +30,7 @@ export default function About() {
               &ldquo;I approach AI development the way I approach all engineering —
               starting from the problem, not the technology.&rdquo;
             </p>
-            <div className="space-y-4 text-[15px] leading-relaxed" style={{ color: "#aaaaaa" }}>
+            <div className="space-y-4 text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>
               <p>
                 Over the last year I have designed and shipped three production AI systems end-to-end:
                 a semantic knowledge retrieval engine, an AI-powered pricing intelligence system, and

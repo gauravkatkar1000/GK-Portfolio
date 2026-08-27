@@ -160,7 +160,7 @@ export default function Projects() {
                 {/* Description */}
                 <p
                   className="text-sm leading-relaxed mb-6 max-w-2xl"
-                  style={{ color: "#aaaaaa" }}
+                  style={{ color: "var(--muted)" }}
                 >
                   {project.description}
                 </p>

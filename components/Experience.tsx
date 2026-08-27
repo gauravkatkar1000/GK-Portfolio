@@ -24,7 +24,7 @@ function BulletList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-6">
       {items.map((item, i) => (
-        <li key={i} className="flex gap-4 text-[15px] leading-[1.75]" style={{ color: "#b8b8b8" }}>
+        <li key={i} className="flex gap-4 text-[15px] leading-[1.75]" style={{ color: "var(--muted)" }}>
           <span
             className="mt-2 w-1 h-1 rounded-full shrink-0"
             style={{ background: "var(--accent)", opacity: 0.6 }}

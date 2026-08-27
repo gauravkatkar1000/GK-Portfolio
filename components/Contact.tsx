@@ -80,14 +80,14 @@ export default function Contact() {
                       target={item.href.startsWith("http") ? "_blank" : undefined}
                       rel="noopener noreferrer"
                       className="text-sm transition-colors duration-300"
-                      style={{ color: "#aaaaaa" }}
+                      style={{ color: "var(--muted)" }}
                       onMouseEnter={(e) => (e.currentTarget.style.color = "var(--fg)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = "#aaaaaa")}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
                     >
                       {item.value}
                     </a>
                   ) : (
-                    <span className="text-sm" style={{ color: "#aaaaaa" }}>{item.value}</span>
+                    <span className="text-sm" style={{ color: "var(--muted)" }}>{item.value}</span>
                   )}
                 </div>
               ))}
