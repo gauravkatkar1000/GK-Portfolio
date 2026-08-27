@@ -101,10 +101,10 @@ export default function Projects() {
                   className="font-display font-black leading-none select-none transition-colors duration-500"
                   style={{
                     fontSize: "clamp(48px, 6vw, 80px)",
-                    color: "#2a2a2a",
+                    color: "#e8e6df",
                   }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#3a3a3a")}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#2a2a2a")}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#dcdad1")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#e8e6df")}
                 >
                   {project.number}
                 </span>
@@ -171,7 +171,7 @@ export default function Projects() {
                     <span
                       key={tag}
                       className="text-[10px] tracking-[0.06em] px-2.5 py-1 rounded-sm transition-colors duration-300"
-                      style={{ border: "1px solid rgba(255,255,255,0.1)", color: "var(--muted)" }}
+                      style={{ border: "1px solid rgba(0,0,0,0.1)", color: "var(--muted)" }}
                     >
                       {tag}
                     </span>

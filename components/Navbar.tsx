@@ -24,7 +24,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "py-4 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-white/5"
+          ? "py-4 bg-[#faf9f6]/90 backdrop-blur-md border-b border-black/5"
           : "py-8"
       }`}
     >
