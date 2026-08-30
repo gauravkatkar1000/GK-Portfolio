@@ -61,7 +61,7 @@ export default function Experience() {
                 Jul 2021 — Present
               </div>
               <div className="text-[10px] tracking-[0.15em] uppercase" style={{ color: "var(--muted)" }}>
-                4+ years
+                5+ years
               </div>
             </div>
             <div>

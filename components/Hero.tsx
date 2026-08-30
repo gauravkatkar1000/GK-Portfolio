@@ -137,7 +137,7 @@ export default function Hero() {
           style={{ borderTop: "1px solid var(--border)" }}
         >
           {[
-            { value: "4+",   label: "Years Experience" },
+            { value: "5+",   label: "Years Experience" },
             { value: "3",    label: "Production AI Systems" },
             { value: "200+", label: "Documents Indexed" },
             { value: "8+",   label: "Assessment Modules" },
