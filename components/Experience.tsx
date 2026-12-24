@@ -1,10 +1,11 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
+import { ProjectCards, JOMBAY_PROJECTS } from "@/components/Projects";
 
 const AI_BULLETS = [
-  "Improve a multi-tenant RAG chatbot on the Jombay.ai platform, and built out an AI voice agent platform now used by 3 clients.",
-  "Cut LLM cost by 30% in a 20-message before-and-after test by fixing prompt-caching issues.",
+  "Improve a multi-tenant RAG chatbot on the Jombay.ai platform, and built out an AI voice agent platform now used by multiple clients.",
+  "Cut LLM cost by 30% by fixing prompt-caching issues.",
   "Built core parts of a workflow engine (400+ live pipelines, 20+ clients) and a data ingestion platform (1M+ records).",
   "Built client solutions for recruitment screening and succession planning.",
 ];
@@ -13,6 +14,7 @@ const DEV_BULLETS = [
   "Built core features in two production Flutter apps with 10,000+ downloads each, on team codebases.",
   "Built assessment modules with face-detection proctoring, offline-first Realm caching and Zoom Video SDK sessions.",
   "Set up automated CI/CD pipelines for iOS and Android.",
+  "Built async video interview and case study recording, with chunked uploads validated on the server.",
 ];
 
 function BulletList({ items }: { items: string[] }) {
@@ -38,12 +40,12 @@ const fade: Variants = {
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-32" style={{ borderTop: "1px solid var(--border)" }}>
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12">
+    <section id="experience" className="py-20 md:py-28" style={{ borderTop: "1px solid var(--border)" }}>
+      <div className="max-w-[1180px] mx-auto px-6 md:px-12">
 
         <motion.div variants={fade} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <div className="section-label">
-            <span>02</span>
+            <span>01</span>
             <span>Experience</span>
           </div>
         </motion.div>
@@ -71,7 +73,7 @@ export default function Experience() {
           </div>
 
           {/* Bullets */}
-          <div className="grid md:grid-cols-2 gap-14 md:gap-20">
+          <div className="grid md:grid-cols-2 gap-14 md:gap-20 mb-16">
             <div>
               <div
                 className="text-[10px] tracking-[0.15em] uppercase mb-6 pb-4"
@@ -92,6 +94,8 @@ export default function Experience() {
             </div>
           </div>
         </motion.div>
+
+        <ProjectCards projects={JOMBAY_PROJECTS} heading="h4" />
       </div>
     </section>
   );

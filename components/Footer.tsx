@@ -3,7 +3,7 @@
 export default function Footer() {
   return (
     <footer className="py-8" style={{ borderTop: "1px solid var(--border)" }}>
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="max-w-[1180px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
         <p
           className="text-[11px] tracking-[0.1em]"
           style={{ color: "var(--muted)" }}

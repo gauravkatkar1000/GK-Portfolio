@@ -9,8 +9,8 @@ const fade: Variants = {
 
 export default function About() {
   return (
-    <section id="about" className="py-32" style={{ borderTop: "1px solid var(--border)" }}>
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12">
+    <section id="about" className="py-20 md:py-28" style={{ borderTop: "1px solid var(--border)" }}>
+      <div className="max-w-[1180px] mx-auto px-6 md:px-12">
 
         <motion.div variants={fade} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <div className="section-label">

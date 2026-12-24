@@ -15,13 +15,13 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "0 96px",
-          background: "#faf9f6",
-          color: "#161514",
+          background: "#0f1115",
+          color: "#ecebe6",
         }}
       >
         <div style={{ fontSize: 112, fontWeight: 700 }}>Gaurav Katkar</div>
-        <div style={{ fontSize: 44, marginTop: 24, color: "#1d4ed8" }}>AI Solutions Developer</div>
-        <div style={{ fontSize: 30, marginTop: 40, color: "#6b6b6b" }}>
+        <div style={{ fontSize: 44, marginTop: 24, color: "#e8b45a" }}>AI Solutions Developer</div>
+        <div style={{ fontSize: 30, marginTop: 40, color: "#a3a7b0" }}>
           Voice AI · RAG · Agents · MCP
         </div>
       </div>

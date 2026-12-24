@@ -14,8 +14,8 @@ export default function Home() {
     <main style={{ background: "var(--bg)" }}>
       <Navbar />
       <Hero />
-      <Projects />
       <Experience />
+      <Projects />
       <About />
       <Skills />
       <Contact />

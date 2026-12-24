@@ -23,8 +23,8 @@ const GROUPS = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-32" style={{ borderTop: "1px solid var(--border)" }}>
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12">
+    <section id="skills" className="py-20 md:py-28" style={{ borderTop: "1px solid var(--border)" }}>
+      <div className="max-w-[1180px] mx-auto px-6 md:px-12">
 
         <motion.div
           initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}

@@ -1,0 +1,18 @@
+/* Earlier light design, applied only while /older is on screen */
+:root:has(.older) {
+  --bg:     #faf9f6;
+  --fg:     #161514;
+  --muted:  #6b6b6b;
+  --subtle: #f0efe9;
+  --border: rgba(0, 0, 0, 0.10);
+  --accent: #1d4ed8;
+  color-scheme: light;
+}
+:root:has(.older) ::selection { background: rgba(59, 130, 246, 0.2); color: #111; }
+:root:has(.older) ::-webkit-scrollbar-thumb { background: #d4d2cb; }
+.older .section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}

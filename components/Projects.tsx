@@ -10,9 +10,10 @@ type Project = {
   demo: string | null;
   description: string;
   details?: { label: string; text: string }[];
+  visual?: string[];
+  wide?: boolean;
   highlights: string[];
   tags: string[];
-  flow?: { phase: string; steps: string }[];
 };
 
 const GROUPS: { heading: string; projects: Project[] }[] = [
@@ -22,6 +23,7 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
       {
         number: "01",
         title: "Jombay.ai Platform",
+        visual: ["Client data", "Ingestion", "Workflows", "Chatbot and dashboards"],
         subtitle: null,
         live: false,
         demo: null,
@@ -29,9 +31,9 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
           "The company's multi-tenant AI platform: a chatbot over company data, a workflow engine, data ingestion and dashboards, with each client's data and access rules kept separate.",
         details: [
           { label: "Problem", text: "Client companies need to question their own data, automate processes and bring in data from other systems, without one user or client seeing another's data." },
-          { label: "My role", text: "Took over the initial architecture, have been improving it, and built core parts of the workflow engine and data ingestion." },
+          { label: "My role", text: "Improve the platform architecture, and built core parts of the workflow engine and data ingestion." },
           { label: "Decisions", text: "Compute restricted totals on the server instead of asking the model to. Hand record lookups to a cheaper sub-agent behind a feature flag. Keep the tool definitions stable so prompt caching works." },
-          { label: "Result", text: "400+ live pipelines across 20+ clients and 1M+ records synced. LLM cost cut by 30% in a 20-message before-and-after test." },
+          { label: "Result", text: "400+ live pipelines across 20+ clients and 1M+ records synced. LLM cost cut by 30%." },
         ],
         highlights: [
           "Chatbot: permission-aware retrieval, memory, guardrails, answer verification and a 15-stage request pipeline",
@@ -41,18 +43,11 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
           "Recruitment screening on the platform: 1,000+ candidates onboarded, with video answers scored against job rubrics",
         ],
         tags: ["Claude", "RAG", "MCP", "Ruby on Rails", "Sidekiq", "MongoDB", "Redis", "Next.js"],
-        flow: [
-          { phase: "Admit", steps: "Arrival and identity → Session and quotas → Input guardrails" },
-          { phase: "Prepare", steps: "Agent profile → Context retrieval → Memory and definitions" },
-          { phase: "Plan", steps: "Model routing → Prompt composition → Cache check" },
-          { phase: "Answer", steps: "Plain answer or agent → LLM call" },
-          { phase: "Check", steps: "Output safety → Verification and repair" },
-          { phase: "Finish", steps: "Save and respond → Follow-up tasks" },
-        ],
       },
       {
         number: "02",
         title: "AI Voice Agent Platform",
+        visual: ["Scenario", "Live voice call", "Transcript", "Feedback and coaching"],
         subtitle: null,
         live: false,
         demo: null,
@@ -60,9 +55,9 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
           "Staff practise real conversations with an AI voice agent, then get feedback and coaching.",
         details: [
           { label: "Problem", text: "Hard conversations, such as customer handling or manager coaching, are difficult to rehearse and to give consistent feedback on." },
-          { label: "My role", text: "Took over a basic setup and built out the platform." },
+          { label: "My role", text: "Built out the platform: live calls, feedback and coaching." },
           { label: "Decisions", text: "Keep each client's scenarios and scoring isolated, manage agents as code across dev, staging and production, and keep the voice provider swappable." },
-          { label: "Result", text: "In live use by 3 clients." },
+          { label: "Result", text: "In live use by multiple clients." },
         ],
         highlights: [
           "Real-time calls with ElevenLabs over WebRTC, with silence handling, turn limits and resume after a dropped call",
@@ -74,6 +69,7 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
       {
         number: "03",
         title: "Jombay Mobile Apps",
+        visual: ["Invite link", "Assessment on phone", "Local cache", "Sync to server"],
         subtitle: "iDev and Assessment",
         live: false,
         demo: null,
@@ -95,7 +91,8 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
       {
         number: "04",
         title: "Pre-sales Assistant",
-        subtitle: null,
+        subtitle: "Internal tool at Jombay",
+        wide: true,
         live: false,
         demo: null,
         description:
@@ -127,22 +124,22 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
       {
         number: "06",
         title: "Event Planning and Booking App",
-        subtitle: null,
+        subtitle: "Freelance work during college",
         live: false,
         demo: null,
         description:
-          "Freelance Flutter app, built on my own, to find vendors for weddings and other functions, check free dates, book and pay.",
+          "Flutter app, built on my own, to find vendors for weddings and other functions, check free dates, book and pay.",
         highlights: [],
         tags: ["Flutter", "Riverpod", "PayU"],
       },
       {
         number: "07",
         title: "Location-Based Dating App",
-        subtitle: null,
+        subtitle: "Freelance work during college",
         live: false,
         demo: null,
         description:
-          "Freelance Flutter app, built on my own, with check-in based nearby discovery, ghost mode, chat and subscriptions.",
+          "Flutter app, built on my own, with check-in based nearby discovery, ghost mode, chat and subscriptions.",
         highlights: [],
         tags: ["Flutter", "Firebase", "RevenueCat"],
       },
@@ -172,168 +169,141 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
   },
 ];
 
+function Tags({ tags }: { tags: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2 mt-auto pt-5">
+      {tags.map((tag) => (
+        <li
+          key={tag}
+          className="text-[11px] px-2.5 py-1 rounded-full"
+          style={{ background: "var(--subtle)", color: "var(--muted)" }}
+        >
+          {tag}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function DemoLink({ href }: { href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-block self-start mt-4 rounded-md px-4 py-2 text-sm font-semibold"
+      style={{ background: "var(--accent)", color: "var(--bg)" }}
+    >
+      Try it Live ↗
+    </a>
+  );
+}
+
+const [work, personal] = GROUPS;
+export const JOMBAY_PROJECTS = work.projects.filter((p) => p.details);
+// live demo first, then the internal tool, then the rest
+const OTHER_PROJECTS = [
+  ...personal.projects.filter((p) => p.demo),
+  ...work.projects.filter((p) => !p.details),
+  ...personal.projects.filter((p) => !p.demo),
+];
+
+function CaseStudy({ project }: { project: Project }) {
+  const main = project.details?.filter((d) => d.label !== "Decisions") ?? [];
+  const decisions = project.details?.find((d) => d.label === "Decisions");
+  return (
+    <>
+      {project.visual && (
+        <ol className="flex flex-col sm:flex-row sm:items-stretch gap-2 my-6" aria-label="How it flows">
+          {project.visual.map((step, i) => (
+            <li key={step} className="flex flex-col sm:flex-row sm:flex-1 items-center gap-2">
+              <span
+                className="w-full h-full flex items-center justify-center text-center rounded-lg px-3 py-3 text-xs"
+                style={{ border: "1px solid var(--border)", background: "var(--bg)" }}
+              >
+                {step}
+              </span>
+              {i < project.visual!.length - 1 && (
+                <span aria-hidden className="rotate-90 sm:rotate-0" style={{ color: "var(--accent)" }}>→</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      )}
+
+      <dl className="grid gap-5 md:grid-cols-3 text-sm leading-relaxed">
+        {main.map((d) => (
+          <div key={d.label}>
+            <dt className="uppercase tracking-[0.12em] text-[10px] mb-1.5" style={{ color: "var(--accent)" }}>{d.label}</dt>
+            <dd style={{ color: "var(--muted)" }}>{d.text}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <details className="mt-5 text-sm leading-relaxed">
+        <summary className="cursor-pointer font-semibold" style={{ color: "var(--accent)" }}>
+          Read the case study
+        </summary>
+        <div className="pt-4 space-y-4" style={{ color: "var(--muted)" }}>
+          {decisions && (
+            <p><strong style={{ color: "var(--fg)" }}>Decisions: </strong>{decisions.text}</p>
+          )}
+          <ul className="list-disc pl-4 space-y-1.5">
+            {project.highlights.map((h) => <li key={h}>{h}</li>)}
+          </ul>
+        </div>
+      </details>
+    </>
+  );
+}
+
+export function ProjectCards({ projects, heading: Heading }: { projects: Project[]; heading: "h3" | "h4" }) {
+  return (
+    <div className="grid gap-5 md:grid-cols-2">
+      {projects.map((project) => {
+        const wide = Boolean(project.details) || Boolean(project.demo) || Boolean(project.wide);
+        return (
+          <motion.article
+            key={project.number}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.45 }}
+            className={`flex flex-col rounded-2xl p-6 md:p-8 ${wide ? "md:col-span-2" : ""}`}
+            style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
+          >
+            <Heading className="font-display font-bold text-xl md:text-2xl mb-1">{project.title}</Heading>
+            {project.subtitle && (
+              <p className="text-[10px] tracking-[0.15em] uppercase mb-2" style={{ color: "var(--accent)" }}>{project.subtitle}</p>
+            )}
+            <p className="text-sm leading-relaxed max-w-3xl mt-2" style={{ color: "var(--muted)" }}>{project.description}</p>
+            {project.details && <CaseStudy project={project} />}
+            {project.demo && <DemoLink href={project.demo} />}
+            {project.demo && (
+              <details className="mt-4 text-sm leading-relaxed">
+                <summary className="cursor-pointer" style={{ color: "var(--accent)" }}>How it works</summary>
+                <ul className="list-disc pl-4 pt-3 space-y-1.5" style={{ color: "var(--muted)" }}>
+                  {project.highlights.map((h) => <li key={h}>{h}</li>)}
+                </ul>
+              </details>
+            )}
+            <Tags tags={project.tags} />
+          </motion.article>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function Projects() {
   return (
-    <section id="projects" className="py-32" style={{ borderTop: "1px solid var(--border)" }}>
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12">
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }} transition={{ duration: 0.7 }}
-        >
-          <div className="section-label">
-            <span>01</span>
-            <span>Projects</span>
-          </div>
-        </motion.div>
-
-        <div>
-          {GROUPS.map((group) => (
-            <div key={group.heading}>
-              <h3
-                className="text-[11px] font-medium tracking-[0.15em] uppercase pt-10 pb-4"
-                style={{ color: "var(--fg)", borderBottom: "1px solid var(--border)" }}
-              >
-                {group.heading}
-              </h3>
-              {group.projects.map((project, i) => (
-            <motion.article
-              key={project.number}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: Math.min(i, 3) * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="group grid md:grid-cols-[100px_1fr] gap-6 md:gap-14 py-12 transition-all duration-500"
-              style={{ borderBottom: "1px solid var(--border)" }}
-            >
-              {/* Large dim project number */}
-              <div className="pt-0.5">
-                <span
-                  className="font-display font-black leading-none select-none transition-colors duration-500"
-                  style={{
-                    fontSize: "clamp(48px, 6vw, 80px)",
-                    color: "#e8e6df",
-                  }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#dcdad1")}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#e8e6df")}
-                >
-                  {project.number}
-                </span>
-              </div>
-
-              {/* Content */}
-              <div>
-                {/* Title row */}
-                <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
-                  <div>
-                    <div className="flex flex-wrap items-baseline gap-3 mb-1.5">
-                      <h4
-                        className="font-display font-bold transition-colors duration-300"
-                        style={{ fontSize: "clamp(18px, 2vw, 24px)", color: "var(--fg)" }}
-                      >
-                        {project.title}
-                      </h4>
-                      {project.subtitle && (
-                        <span
-                          className="text-[10px] tracking-[0.15em] uppercase"
-                          style={{ color: "var(--accent)" }}
-                        >
-                          — {project.subtitle}
-                        </span>
-                      )}
-                    </div>
-                    {project.live && (
-                      <span
-                        className="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.15em] uppercase px-2.5 py-1 rounded-sm"
-                        style={{ background: "var(--accent)", color: "#fff" }}
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-white/70 animate-pulse" />
-                        Live
-                      </span>
-                    )}
-                  </div>
-
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[11px] tracking-[0.1em] uppercase flex items-center gap-1.5 transition-colors duration-300 shrink-0"
-                      style={{ color: "var(--muted)" }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
-                    >
-                      Try it Live <span className="text-sm">↗</span>
-                    </a>
-                  )}
-                </div>
-
-                {/* Description */}
-                <p
-                  className="text-sm leading-relaxed mb-6 max-w-2xl"
-                  style={{ color: "var(--muted)" }}
-                >
-                  {project.description}
-                </p>
-
-                {/* Case study */}
-                {project.details && (
-                  <dl className="mb-6 max-w-2xl space-y-3 text-sm leading-relaxed">
-                    {project.details.map((d) => (
-                      <div key={d.label}>
-                        <dt className="uppercase tracking-[0.12em] text-[10px] mb-1" style={{ color: "var(--fg)" }}>{d.label}</dt>
-                        <dd style={{ color: "var(--muted)" }}>{d.text}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-
-                {/* Highlights */}
-                {project.highlights.length > 0 && (
-                <ul
-                  className="mb-6 max-w-2xl list-disc pl-4 space-y-1.5 text-sm leading-relaxed"
-                  style={{ color: "var(--muted)" }}
-                >
-                  {project.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-                )}
-
-                {/* Request flow */}
-                {project.flow && (
-                  <dl className="mb-6 max-w-2xl text-xs leading-relaxed" style={{ color: "var(--muted)" }}>
-                    {project.flow.map((f) => (
-                      <div
-                        key={f.phase}
-                        className="grid grid-cols-[80px_1fr] gap-3 py-2"
-                        style={{ borderTop: "1px solid var(--border)" }}
-                      >
-                        <dt className="uppercase tracking-[0.12em] text-[10px] pt-0.5" style={{ color: "var(--fg)" }}>{f.phase}</dt>
-                        <dd>{f.steps}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] tracking-[0.06em] px-2.5 py-1 rounded-sm transition-colors duration-300"
-                      style={{ border: "1px solid rgba(0,0,0,0.1)", color: "var(--muted)" }}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.article>
-              ))}
-            </div>
-          ))}
+    <section id="projects" className="py-20 md:py-28" style={{ borderTop: "1px solid var(--border)" }}>
+      <div className="max-w-[1180px] mx-auto px-6 md:px-12">
+        <div className="section-label">
+          <span>02</span>
+          <span>Other Work</span>
         </div>
+        <ProjectCards projects={OTHER_PROJECTS} heading="h3" />
       </div>
     </section>
   );

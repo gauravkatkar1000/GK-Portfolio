@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg:     #faf9f6;
-  --fg:     #161514;
-  --muted:  #6b6b6b;
-  --subtle: #f0efe9;
-  --border: rgba(0, 0, 0, 0.10);
-  --accent: #1d4ed8;
+  --bg:      #0f1115;
+  --surface: #171a21;
+  --fg:      #ecebe6;
+  --muted:   #a3a7b0;
+  --subtle:  #1d212a;
+  --border:  rgba(255, 255, 255, 0.10);
+  --accent:  #e8b45a;
+  color-scheme: dark;
 }
 
 html { scroll-behavior: smooth; }
@@ -36,18 +38,21 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-::selection { background: rgba(59, 130, 246, 0.2); color: #111; }
+::selection { background: rgba(232, 180, 90, 0.35); color: #fff; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+section { scroll-margin-top: 64px; }
 
 ::-webkit-scrollbar { width: 3px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #d4d2cb; border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: #3a3f4b; border-radius: 2px; }
 
 /* Display font helper */
 .font-display {
   font-family: var(--font-playfair), Georgia, 'Times New Roman', serif;
 }
 
-/* Section label: "01 ————— Title" */
+/* Section label: "01  Title" */
 .section-label {
   display: flex;
   align-items: center;
@@ -58,12 +63,6 @@ body::after {
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 4rem;
-}
-.section-label::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border);
 }
 
 /* Cursor blink */

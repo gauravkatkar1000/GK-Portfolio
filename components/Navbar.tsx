@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 
 const LINKS = [
-  { label: "Projects",   href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Other Work", href: "#projects" },
   { label: "About",      href: "#about" },
   { label: "Skills",     href: "#skills" },
   { label: "Contact",    href: "#contact" },
@@ -24,11 +24,11 @@ export default function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "py-4 bg-[#faf9f6]/90 backdrop-blur-md border-b border-black/5"
+          ? "py-4 bg-[#0f1115]/90 backdrop-blur-md border-b border-white/5"
           : "py-8"
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-6 md:px-12 flex items-center justify-between">
+      <div className="max-w-[1180px] mx-auto px-6 md:px-12 flex items-center justify-between">
         <a href="#hero" className="font-display text-lg font-black tracking-tight">
           GK
         </a>
