@@ -52,13 +52,14 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-6">
           <a
             href="/Gaurav_Katkar_Resume.pdf"
-            download="Gaurav_Katkar_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-[11px] font-medium tracking-[0.12em] uppercase transition-colors duration-300"
             style={{ color: "var(--muted)" }}
             onMouseEnter={(e) => (e.currentTarget.style.color = "var(--fg)")}
             onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
           >
-            Resume ↓
+            Resume ↗
           </a>
           <a
             href="mailto:gauravkatkar1000@gmail.com"
@@ -108,12 +109,13 @@ export default function Navbar() {
           ))}
           <a
             href="/Gaurav_Katkar_Resume.pdf"
-            download="Gaurav_Katkar_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setOpen(false)}
             className="block text-sm tracking-wide"
             style={{ color: "var(--muted)" }}
           >
-            Resume ↓
+            Resume ↗
           </a>
           <a
             href="mailto:gauravkatkar1000@gmail.com"
