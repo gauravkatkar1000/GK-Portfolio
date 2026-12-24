@@ -3,12 +3,13 @@
 import { motion, type Variants } from "framer-motion";
 
 const AI_BULLETS = [
-  "Architected a semantic search RAG pipeline on AWS using Amazon Titan Embedding v2 and Anthropic Claude API over a corpus of 200+ documents, with tiered retrieval fallback and confidence scoring.",
-  "Built an AI-powered pricing recommendation system using 3 years of historical data to suggest prices for new client engagements.",
-  "Designed an end-to-end recruitment intelligence pipeline: JD parsing, rubric generation, resume ingestion, AI interview question generation, async video interviews, transcript scoring, and fit recommendation.",
-  "Built multi-agent AI systems to automate complex enterprise workflows.",
-  "Applied prompt engineering to enforce strict output schemas and structured JSON responses for downstream reliability.",
-  "Worked extensively with Ruby on Rails backend and Angular frontend alongside AI integrations.",
+  "Built out a multi-client AI voice agent platform for practice calls and coaching.",
+  "Contributed to the architecture of a multi-tenant RAG chatbot with a 15-stage request pipeline.",
+  "Cut LLM cost by 30% by fixing prompt-caching issues, and made prompts 10% cheaper by reducing their characters by 35%.",
+  "Added MCP tools for auditing and updating chatbot configuration, and built per-credential access control for MCP and API access.",
+  "Built core parts of a workflow automation engine and a data ingestion platform with an SAP SuccessFactors connector.",
+  "Architected a RAG search system on AWS (Amazon Titan and Claude) over 200+ documents, reaching 90%+ answer relevance in internal testing.",
+  "Built an AI pricing recommendation system, cutting proposal preparation time by about 60%, and a recruitment intelligence pipeline from JD parsing to candidate scoring.",
 ];
 
 const DEV_BULLETS = [

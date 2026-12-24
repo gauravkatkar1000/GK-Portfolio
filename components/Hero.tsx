@@ -6,8 +6,7 @@ import { motion } from "framer-motion";
 const ROLES = [
   "AI Solutions Developer",
   "GenAI Engineer",
-  "LLM Specialist",
-  "AI Engineer",
+  "Voice AI Engineer",
   "Multi-Agent Systems Builder",
 ];
 
@@ -26,8 +25,10 @@ export default function Hero() {
     } else if (deleting && displayed.length > 0) {
       t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 35);
     } else {
-      setDeleting(false);
-      setRoleIndex((i) => (i + 1) % ROLES.length);
+      t = setTimeout(() => {
+        setDeleting(false);
+        setRoleIndex((i) => (i + 1) % ROLES.length);
+      }, 0);
     }
     return () => clearTimeout(t);
   }, [displayed, deleting, roleIndex]);
@@ -48,28 +49,30 @@ export default function Hero() {
         </motion.p>
 
         {/* Name */}
-        <div className="overflow-hidden mb-2">
-          <motion.h1
+        <h1>
+        <span className="block overflow-hidden mb-2">
+          <motion.span
             initial={{ y: "105%" }}
             animate={{ y: 0 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
-            className="font-display font-black leading-[0.88] tracking-tight"
+            className="block font-display font-black leading-[0.88] tracking-tight"
             style={{ fontSize: "clamp(72px, 12vw, 152px)", color: "var(--fg)" }}
           >
             Gaurav
-          </motion.h1>
-        </div>
-        <div className="overflow-hidden mb-8">
-          <motion.h1
+          </motion.span>
+        </span>
+        <span className="block overflow-hidden mb-8">
+          <motion.span
             initial={{ y: "105%" }}
             animate={{ y: 0 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.48 }}
-            className="font-display font-black leading-[0.88] tracking-tight italic"
+            className="block font-display font-black leading-[0.88] tracking-tight italic"
             style={{ fontSize: "clamp(72px, 12vw, 152px)", color: "var(--fg)" }}
           >
             Katkar
-          </motion.h1>
-        </div>
+          </motion.span>
+        </span>
+        </h1>
 
         {/* Typewriter */}
         <motion.div
@@ -138,7 +141,7 @@ export default function Hero() {
         >
           {[
             { value: "5+",   label: "Years Experience" },
-            { value: "3",    label: "Production AI Systems" },
+            { value: "5",    label: "AI Systems Built" },
             { value: "200+", label: "Documents Indexed" },
             { value: "8+",   label: "Assessment Modules" },
           ].map((s) => (

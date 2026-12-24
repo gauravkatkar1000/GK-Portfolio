@@ -15,11 +15,18 @@ const inter = Inter({
   weight: ["300", "400", "500", "600"],
 });
 
+const title = "Gaurav Katkar — AI Solutions Developer";
+const description =
+  "AI Solutions Developer building voice AI agents, RAG chatbots, workflow automation and MCP tooling with Claude. Based in Pune, India.";
+
 export const metadata: Metadata = {
-  title: "Gaurav Katkar — AI Solutions Developer",
-  description:
-    "Full Stack Developer specialising in AI-powered applications, LLM solutions, RAG pipelines, and multi-agent systems using Anthropic Claude APIs.",
-  keywords: ["AI Developer", "GenAI", "LLM", "RAG", "Flutter", "Anthropic Claude", "Pune"],
+  metadataBase: new URL("https://gauravkatkar1000.vercel.app"),
+  title,
+  description,
+  keywords: ["AI Developer", "GenAI", "LLM", "RAG", "Voice AI", "MCP", "Anthropic Claude", "Pune"],
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", siteName: "Gaurav Katkar", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

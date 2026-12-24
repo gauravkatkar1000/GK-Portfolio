@@ -5,19 +5,19 @@ import { motion } from "framer-motion";
 const GROUPS = [
   {
     category: "AI & LLM",
-    items: ["Anthropic Claude API", "LLM Application Development", "Prompt Engineering", "Multi-Agent Systems", "AI Workflow Design"],
+    items: ["Anthropic Claude API", "LLM Application Development", "Prompt Engineering", "Multi-Agent Systems", "AI Workflow Design", "MCP", "Voice AI", "ElevenLabs", "Conversation Design", "LLM Guardrails", "Model Routing", "Response Caching"],
   },
   {
     category: "AI Architecture",
-    items: ["RAG Pipelines", "Vector Databases", "Pinecone & Chroma", "Semantic Search", "Embedding Systems", "AWS RAG", "Amazon Titan Embeddings v2"],
+    items: ["RAG Pipelines", "Vector Databases", "Semantic Search", "Embedding Systems", "AWS RAG", "AWS Bedrock", "Amazon Titan Embeddings v2"],
   },
   {
-    category: "Development",
-    items: ["Python", "Flutter / Dart", "Ruby on Rails", "Angular", "REST APIs", "Firebase", "CI/CD Pipelines", "Clean Architecture"],
+    category: "Backend",
+    items: ["Python", "Ruby on Rails", "REST APIs", "MongoDB", "Redis", "Sidekiq", "WebRTC", "CI/CD Pipelines", "Clean Architecture"],
   },
   {
-    category: "Strengths",
-    items: ["Problem-solving", "Solution Design", "Scalable Architecture", "Cross-platform Development", "Real-time Systems", "SOLID Principles"],
+    category: "Frontend & Mobile",
+    items: ["React.js", "Next.js", "TypeScript", "Angular", "Flutter / Dart", "Firebase"],
   },
 ];
 

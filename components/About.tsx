@@ -32,11 +32,9 @@ export default function About() {
             </p>
             <div className="space-y-4 text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>
               <p>
-                Over the last year I have designed and shipped three production AI systems end-to-end:
-                a semantic knowledge retrieval engine, an AI-powered pricing intelligence system, and
-                a full recruitment intelligence pipeline with async video interviews and AI candidate
-                scoring. I bring both the technical depth and the solution-design mindset that AI
-                roles demand.
+                I design and build AI products end to end, from voice agents and retrieval systems to the
+                workflow and data platforms underneath them. My recent work covers real-time voice AI,
+                agent tooling over MCP, and making LLM applications faster, cheaper and easier to debug.
               </p>
               <p>
                 I am particularly strong at identifying{" "}

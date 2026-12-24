@@ -107,6 +107,15 @@ export default function Navbar() {
             </a>
           ))}
           <a
+            href="/Gaurav_Katkar_Resume.pdf"
+            download="Gaurav_Katkar_Resume.pdf"
+            onClick={() => setOpen(false)}
+            className="block text-sm tracking-wide"
+            style={{ color: "var(--muted)" }}
+          >
+            Resume ↓
+          </a>
+          <a
             href="mailto:gauravkatkar1000@gmail.com"
             className="block text-sm pt-2"
             style={{ color: "var(--accent)" }}
