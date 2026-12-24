@@ -9,150 +9,166 @@ type Project = {
   live: boolean;
   demo: string | null;
   description: string;
+  details?: { label: string; text: string }[];
   highlights: string[];
   tags: string[];
   flow?: { phase: string; steps: string }[];
 };
 
-const PROJECTS: Project[] = [
+const GROUPS: { heading: string; projects: Project[] }[] = [
   {
-    number: "01",
-    title: "AI Knowledge Base",
-    subtitle: "Live Demo",
-    live: true,
-    demo: "https://ai-knowledge-base-gk1000.streamlit.app",
-    description:
-      "A fully working RAG chatbot you can try right now. Ask it anything about AI, LLMs, RAG, or transformers — it retrieves the most relevant chunks from 7 Wikipedia articles using cosine similarity, then synthesises a cited answer via GPT-OSS 120B on Groq.",
-    highlights: [
-      "GPT-OSS 120B on Groq for fast inference",
-      "Sentence Transformers (all-MiniLM-L6-v2) for local embeddings",
-      "Numpy vector store — no external DB required",
-      "Multi-turn chat with per-response source citations",
+    heading: "Work at Jombay",
+    projects: [
+      {
+        number: "01",
+        title: "Jombay.ai Platform",
+        subtitle: null,
+        live: false,
+        demo: null,
+        description:
+          "The company's multi-tenant AI platform: a chatbot over company data, a workflow engine, data ingestion and dashboards, with each client's data and access rules kept separate.",
+        details: [
+          { label: "Problem", text: "Client companies need to question their own data, automate processes and bring in data from other systems, without one user or client seeing another's data." },
+          { label: "My role", text: "Took over the initial architecture, have been improving it, and built core parts of the workflow engine and data ingestion." },
+          { label: "Decisions", text: "Compute restricted totals on the server instead of asking the model to. Hand record lookups to a cheaper sub-agent behind a feature flag. Keep the tool definitions stable so prompt caching works." },
+          { label: "Result", text: "400+ live pipelines across 20+ clients and 1M+ records synced. LLM cost cut by 30% in a 20-message before-and-after test." },
+        ],
+        highlights: [
+          "Chatbot: permission-aware retrieval, memory, guardrails, answer verification and a 15-stage request pipeline",
+          "Workflows: 20+ node types, parallel runs, approvals, retries and step-level history",
+          "Ingestion: SAP SuccessFactors connector with delta sync, field mapping and batch tracking",
+          "Succession planning on the platform: 300+ candidates across 50+ roles, scored with code-applied weights and evidence-backed AI assessment",
+          "Recruitment screening on the platform: 1,000+ candidates onboarded, with video answers scored against job rubrics",
+        ],
+        tags: ["Claude", "RAG", "MCP", "Ruby on Rails", "Sidekiq", "MongoDB", "Redis", "Next.js"],
+        flow: [
+          { phase: "Admit", steps: "Arrival and identity → Session and quotas → Input guardrails" },
+          { phase: "Prepare", steps: "Agent profile → Context retrieval → Memory and definitions" },
+          { phase: "Plan", steps: "Model routing → Prompt composition → Cache check" },
+          { phase: "Answer", steps: "Plain answer or agent → LLM call" },
+          { phase: "Check", steps: "Output safety → Verification and repair" },
+          { phase: "Finish", steps: "Save and respond → Follow-up tasks" },
+        ],
+      },
+      {
+        number: "02",
+        title: "AI Voice Agent Platform",
+        subtitle: null,
+        live: false,
+        demo: null,
+        description:
+          "Staff practise real conversations with an AI voice agent, then get feedback and coaching.",
+        details: [
+          { label: "Problem", text: "Hard conversations, such as customer handling or manager coaching, are difficult to rehearse and to give consistent feedback on." },
+          { label: "My role", text: "Took over a basic setup and built out the platform." },
+          { label: "Decisions", text: "Keep each client's scenarios and scoring isolated, manage agents as code across dev, staging and production, and keep the voice provider swappable." },
+          { label: "Result", text: "In live use by 3 clients." },
+        ],
+        highlights: [
+          "Real-time calls with ElevenLabs over WebRTC, with silence handling, turn limits and resume after a dropped call",
+          "Feedback that quotes the participant's own words, and a voice coach",
+          "Per-attempt cost tracking and safety rules",
+        ],
+        tags: ["ElevenLabs", "Claude", "WebRTC", "Next.js", "TypeScript", "MCP"],
+      },
+      {
+        number: "03",
+        title: "Jombay Mobile Apps",
+        subtitle: "iDev and Assessment",
+        live: false,
+        demo: null,
+        description:
+          "Two Flutter apps: one where candidates take assessments from an invite link, and one where employees follow development plans.",
+        details: [
+          { label: "Problem", text: "Candidates and employees need assessments and learning that work on their own phones, including recording video and audio." },
+          { label: "My role", text: "Built core features in both apps, on team codebases." },
+          { label: "Decisions", text: "Cache data locally in Realm and sync changes, and upload interview video in chunks with validation on the server." },
+          { label: "Result", text: "10,000+ downloads each." },
+        ],
+        highlights: [
+          "Async video interviews, case study recording and proctoring with face detection",
+          "Zoom Video SDK live sessions with attendance tracking",
+          "Offline data and sync, push notifications and deep links",
+        ],
+        tags: ["Flutter", "Riverpod", "Realm", "Firebase", "Zoom Video SDK", "Branch.io"],
+      },
+      {
+        number: "04",
+        title: "Pre-sales Assistant",
+        subtitle: null,
+        live: false,
+        demo: null,
+        description:
+          "An internal tool that searches 200+ documents and past engagement data to suggest approach notes and pricing. 90%+ answer relevance in internal testing and about 60% less proposal preparation time.",
+        highlights: [],
+        tags: ["Claude", "RAG", "AWS Bedrock", "Ruby on Rails", "Next.js"],
+      },
     ],
-    tags: ["RAG", "Groq", "GPT-OSS 120B", "Sentence Transformers", "Streamlit", "Python"],
   },
   {
-    number: "02",
-    title: "AI Voice Agent Platform",
-    subtitle: null,
-    live: false,
-    demo: null,
-    description:
-      "A platform where staff practise real conversations with an AI voice agent, then get feedback and coaching. Each client has its own isolated scenarios, scoring and screens.",
-    highlights: [
-      "Real-time calls with ElevenLabs over WebRTC, with silence handling, turn limits and resume after a dropped call",
-      "Post-call feedback and a voice coach",
-      "Agent prompts and settings managed as code across dev, staging and production",
-      "Swappable voice provider layer, per-attempt cost tracking and safety rules",
+    heading: "Personal and freelance",
+    projects: [
+      {
+        number: "05",
+        title: "AI Knowledge Base",
+        subtitle: "Live Demo",
+        live: true,
+        demo: "https://ai-knowledge-base-gk1000.streamlit.app",
+        description:
+          "A fully working RAG chatbot you can try right now. Ask it anything about AI, LLMs, RAG, or transformers — it retrieves the most relevant chunks from 7 Wikipedia articles using cosine similarity, then synthesises a cited answer via GPT-OSS 120B on Groq.",
+        highlights: [
+          "GPT-OSS 120B on Groq for fast inference",
+          "Sentence Transformers (all-MiniLM-L6-v2) for local embeddings",
+          "Numpy vector store — no external DB required",
+          "Multi-turn chat with per-response source citations",
+        ],
+        tags: ["RAG", "Groq", "GPT-OSS 120B", "Sentence Transformers", "Streamlit", "Python"],
+      },
+      {
+        number: "06",
+        title: "Event Planning and Booking App",
+        subtitle: null,
+        live: false,
+        demo: null,
+        description:
+          "Freelance Flutter app, built on my own, to find vendors for weddings and other functions, check free dates, book and pay.",
+        highlights: [],
+        tags: ["Flutter", "Riverpod", "PayU"],
+      },
+      {
+        number: "07",
+        title: "Location-Based Dating App",
+        subtitle: null,
+        live: false,
+        demo: null,
+        description:
+          "Freelance Flutter app, built on my own, with check-in based nearby discovery, ghost mode, chat and subscriptions.",
+        highlights: [],
+        tags: ["Flutter", "Firebase", "RevenueCat"],
+      },
+      {
+        number: "08",
+        title: "Kundli Match",
+        subtitle: null,
+        live: false,
+        demo: null,
+        description:
+          "Personal offline Android app that reads a biodata photo or PDF and calculates a horoscope match score. In testing.",
+        highlights: [],
+        tags: ["Flutter", "ML Kit"],
+      },
+      {
+        number: "09",
+        title: "Fitness OS",
+        subtitle: null,
+        live: false,
+        demo: null,
+        description:
+          "Personal offline-first Android coaching app with rule-based workout and meal plans.",
+        highlights: [],
+        tags: ["Flutter", "Drift"],
+      },
     ],
-    tags: ["ElevenLabs", "Claude", "WebRTC", "Next.js", "TypeScript", "MCP"],
-  },
-  {
-    number: "03",
-    title: "Enterprise AI Chatbot",
-    subtitle: null,
-    live: false,
-    demo: null,
-    description:
-      "A multi-tenant chatbot that answers questions over company data and documents, with access rules applied to each user. I contributed to its architecture and development, and know its 15-stage request pipeline end to end.",
-    highlights: [
-      "Permission-aware retrieval (RAG) with conversation memory",
-      "Model routing, prompt composition, response caching and tool-using agents",
-      "Input guardrails, output safety checks and answer verification",
-      "Prompt-caching fixes that cut LLM cost by 30%",
-      "Prompts 35% shorter by character count, making them 10% cheaper",
-      "Request tracing and token and cost visibility",
-    ],
-    tags: ["Claude", "RAG", "MCP", "Ruby on Rails", "MongoDB", "Redis"],
-    flow: [
-      { phase: "Admit", steps: "Arrival and identity → Session and quotas → Input guardrails" },
-      { phase: "Prepare", steps: "Agent profile → Context retrieval → Memory and definitions" },
-      { phase: "Plan", steps: "Model routing → Prompt composition → Cache check" },
-      { phase: "Answer", steps: "Plain answer or agent → LLM call" },
-      { phase: "Check", steps: "Output safety → Verification and repair" },
-      { phase: "Finish", steps: "Save and respond → Follow-up tasks" },
-    ],
-  },
-  {
-    number: "04",
-    title: "Workflow Automation Engine",
-    subtitle: null,
-    live: false,
-    demo: null,
-    description:
-      "A visual builder for multi-step business processes that combine AI agents, data operations, approvals and integrations. I built core parts of the execution engine and editor.",
-    highlights: [
-      "More than 20 node types, including AI agent, HTTP, script and form steps",
-      "Parallel execution, sub-workflows, and pause and resume",
-      "Per-item retries and step-level execution history",
-      "Import and export with secrets redacted",
-    ],
-    tags: ["Ruby on Rails", "Sidekiq", "MongoDB", "Redis", "Next.js"],
-  },
-  {
-    number: "05",
-    title: "Data Ingestion and Integration Platform",
-    subtitle: null,
-    live: false,
-    demo: null,
-    description:
-      "Pipelines that bring data from enterprise systems and files into a common model. I built core parts of the connectors, mapping and batch processing.",
-    highlights: [
-      "SAP SuccessFactors connector with delta sync",
-      "Configurable field mapping to multiple targets",
-      "Batch status tracking with retry, cancel and resume",
-    ],
-    tags: ["Ruby on Rails", "SAP SuccessFactors", "MongoDB", "Sidekiq"],
-  },
-  {
-    number: "06",
-    title: "Intelligent Knowledge Retrieval Engine",
-    subtitle: null,
-    live: false,
-    demo: null,
-    description:
-      "A semantic search system over 200+ enterprise knowledge documents using RAG on AWS. Built end-to-end with Amazon Titan Embedding v2 for ingestion and Anthropic Claude API for response synthesis. Features a multi-dimensional confidence scoring engine — with 6-tier fallback logic to always return results.",
-    highlights: [
-      "Amazon Titan Embedding v2 for document ingestion on AWS",
-      "Anthropic Claude API for response synthesis",
-      "Multi-dimensional confidence scoring across 4 dimensions",
-      "6-tier fallback logic ensuring results are always returned",
-      "90%+ answer relevance in internal testing",
-    ],
-    tags: ["Anthropic Claude", "RAG", "AWS", "Vector DB", "Ruby on Rails", "Angular", "Amazon Titan v2"],
-  },
-  {
-    number: "07",
-    title: "AI-Powered Pricing Intelligence System",
-    subtitle: null,
-    live: false,
-    demo: null,
-    description:
-      "A data-driven pricing recommendation engine trained on 3 years of historical engagement data. Uses AI to identify patterns across past engagements — industry, program type, audience size, delivery model — and surfaces the most comparable reference points for new proposals.",
-    highlights: [
-      "3 years of historical engagement data as training signal",
-      "Pattern matching across industry, program type, audience size",
-      "Comparable reference surfacing for new proposals",
-      "About 60% less proposal preparation time",
-      "Edge case flagging when historical coverage is insufficient",
-    ],
-    tags: ["AI", "Python", "Ruby on Rails", "Data Analysis", "LLM"],
-  },
-  {
-    number: "08",
-    title: "Recruitment Intelligence Pipeline",
-    subtitle: null,
-    live: false,
-    demo: null,
-    description:
-      "End-to-end AI recruitment system: JD upload → competency framework and rubric generation → resume ingestion → personalised interview question generation → async video interview (mobile app) → transcript scoring → candidate fit recommendation.",
-    highlights: [
-      "JD parsing → competency framework and rubric generation",
-      "Resume ingestion with personalised interview question generation",
-      "Async video interview via Flutter mobile app",
-      "Transcript scoring and candidate fit recommendation",
-    ],
-    tags: ["Anthropic Claude", "RAG", "Python", "Flutter", "LLM", "Prompt Engineering", "Ruby on Rails"],
   },
 ];
 
@@ -166,19 +182,27 @@ export default function Projects() {
           viewport={{ once: true }} transition={{ duration: 0.7 }}
         >
           <div className="section-label">
-            <span>04</span>
+            <span>01</span>
             <span>Projects</span>
           </div>
         </motion.div>
 
         <div>
-          {PROJECTS.map((project, i) => (
+          {GROUPS.map((group) => (
+            <div key={group.heading}>
+              <h3
+                className="text-[11px] font-medium tracking-[0.15em] uppercase pt-10 pb-4"
+                style={{ color: "var(--fg)", borderBottom: "1px solid var(--border)" }}
+              >
+                {group.heading}
+              </h3>
+              {group.projects.map((project, i) => (
             <motion.article
               key={project.number}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: i * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
+              transition={{ duration: 0.7, delay: Math.min(i, 3) * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}
               className="group grid md:grid-cols-[100px_1fr] gap-6 md:gap-14 py-12 transition-all duration-500"
               style={{ borderBottom: "1px solid var(--border)" }}
             >
@@ -203,12 +227,12 @@ export default function Projects() {
                 <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                   <div>
                     <div className="flex flex-wrap items-baseline gap-3 mb-1.5">
-                      <h3
+                      <h4
                         className="font-display font-bold transition-colors duration-300"
                         style={{ fontSize: "clamp(18px, 2vw, 24px)", color: "var(--fg)" }}
                       >
                         {project.title}
-                      </h3>
+                      </h4>
                       {project.subtitle && (
                         <span
                           className="text-[10px] tracking-[0.15em] uppercase"
@@ -252,7 +276,20 @@ export default function Projects() {
                   {project.description}
                 </p>
 
+                {/* Case study */}
+                {project.details && (
+                  <dl className="mb-6 max-w-2xl space-y-3 text-sm leading-relaxed">
+                    {project.details.map((d) => (
+                      <div key={d.label}>
+                        <dt className="uppercase tracking-[0.12em] text-[10px] mb-1" style={{ color: "var(--fg)" }}>{d.label}</dt>
+                        <dd style={{ color: "var(--muted)" }}>{d.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
                 {/* Highlights */}
+                {project.highlights.length > 0 && (
                 <ul
                   className="mb-6 max-w-2xl list-disc pl-4 space-y-1.5 text-sm leading-relaxed"
                   style={{ color: "var(--muted)" }}
@@ -261,6 +298,7 @@ export default function Projects() {
                     <li key={h}>{h}</li>
                   ))}
                 </ul>
+                )}
 
                 {/* Request flow */}
                 {project.flow && (
@@ -292,6 +330,8 @@ export default function Projects() {
                 </div>
               </div>
             </motion.article>
+              ))}
+            </div>
           ))}
         </div>
       </div>

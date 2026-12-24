@@ -111,6 +111,15 @@ export default function Hero() {
             View Work
           </a>
           <a
+            href="https://ai-knowledge-base-gk1000.streamlit.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium tracking-[0.1em] uppercase transition-colors duration-300"
+            style={{ color: "var(--accent)" }}
+          >
+            Try the Live Demo ↗
+          </a>
+          <a
             href="#contact"
             className="text-sm font-medium tracking-[0.1em] uppercase transition-colors duration-300"
             style={{ color: "var(--muted)" }}
@@ -142,8 +151,8 @@ export default function Hero() {
         >
           {[
             { value: "5+",   label: "Years Experience" },
-            { value: "5",    label: "AI Systems Built" },
-            { value: "200+", label: "Documents Indexed" },
+            { value: "6",    label: "AI Systems Built" },
+            { value: "400+", label: "Live Pipelines on Platform" },
             { value: "8+",   label: "Assessment Modules" },
           ].map((s) => (
             <div key={s.label}>

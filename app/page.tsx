@@ -6,18 +6,21 @@ import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import Motion from "@/components/Motion";
 
 export default function Home() {
   return (
+    <Motion>
     <main style={{ background: "var(--bg)" }}>
       <Navbar />
       <Hero />
+      <Projects />
+      <Experience />
       <About />
       <Skills />
-      <Experience />
-      <Projects />
       <Contact />
       <Footer />
     </main>
+    </Motion>
   );
 }

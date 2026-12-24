@@ -31,7 +31,7 @@ export default function Skills() {
           viewport={{ once: true }} transition={{ duration: 0.7 }}
         >
           <div className="section-label">
-            <span>02</span>
+            <span>04</span>
             <span>Core Skills</span>
           </div>
         </motion.div>

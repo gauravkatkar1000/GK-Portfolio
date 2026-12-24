@@ -14,7 +14,7 @@ export default function About() {
 
         <motion.div variants={fade} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <div className="section-label">
-            <span>01</span>
+            <span>03</span>
             <span>About</span>
           </div>
         </motion.div>

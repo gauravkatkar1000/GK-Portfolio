@@ -3,22 +3,16 @@
 import { motion, type Variants } from "framer-motion";
 
 const AI_BULLETS = [
-  "Built out a multi-client AI voice agent platform for practice calls and coaching.",
-  "Contributed to the architecture of a multi-tenant RAG chatbot with a 15-stage request pipeline.",
-  "Cut LLM cost by 30% by fixing prompt-caching issues, and made prompts 10% cheaper by reducing their characters by 35%.",
-  "Added MCP tools for auditing and updating chatbot configuration, and built per-credential access control for MCP and API access.",
-  "Built core parts of a workflow automation engine and a data ingestion platform with an SAP SuccessFactors connector.",
-  "Architected a RAG search system on AWS (Amazon Titan and Claude) over 200+ documents, reaching 90%+ answer relevance in internal testing.",
-  "Built an AI pricing recommendation system, cutting proposal preparation time by about 60%, and a recruitment intelligence pipeline from JD parsing to candidate scoring.",
+  "Improve a multi-tenant RAG chatbot on the Jombay.ai platform, and built out an AI voice agent platform now used by 3 clients.",
+  "Cut LLM cost by 30% in a 20-message before-and-after test by fixing prompt-caching issues.",
+  "Built core parts of a workflow engine (400+ live pipelines, 20+ clients) and a data ingestion platform (1M+ records).",
+  "Built client solutions for recruitment screening and succession planning.",
 ];
 
 const DEV_BULLETS = [
-  "Built and deployed two cross-platform applications from scratch on Android, iOS, and Web using Flutter with Clean Architecture and CI/CD best practices.",
-  "Architected scalable enterprise applications applying SOLID principles, Repository Pattern, and Dependency Injection — spanning 50+ screens across multiple domains.",
-  "Developed secure assessment modules (8+) including aptitude tests, psychometric assessments, and live proctoring with face detection and tab-switch alerts.",
-  "Engineered real-time data synchronisation using stream-based REST architecture and offline-first Realm caching with custom sync retry mechanisms.",
-  "Integrated Zoom Video SDK with session scheduling, attendance tracking, and recorded playback; implemented Firebase Auth with JWT and role-based access.",
-  "Established automated CI/CD pipelines for iOS and Android with integrated build and test stages.",
+  "Built core features in two production Flutter apps with 10,000+ downloads each, on team codebases.",
+  "Built assessment modules with face-detection proctoring, offline-first Realm caching and Zoom Video SDK sessions.",
+  "Set up automated CI/CD pipelines for iOS and Android.",
 ];
 
 function BulletList({ items }: { items: string[] }) {
@@ -49,7 +43,7 @@ export default function Experience() {
 
         <motion.div variants={fade} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <div className="section-label">
-            <span>03</span>
+            <span>02</span>
             <span>Experience</span>
           </div>
         </motion.div>
