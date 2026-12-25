@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 const GROUPS = [
   {
     category: "AI & LLM",
-    items: ["Anthropic Claude API", "LLM Application Development", "Prompt Engineering", "Multi-Agent Systems", "AI Workflow Design", "MCP", "Voice AI", "ElevenLabs", "Conversation Design", "LLM Guardrails", "Model Routing", "Response Caching"],
+    items: ["Anthropic Claude API", "LLM Application Development", "Prompt Engineering", "Multi-Agent Systems", "AI Workflow Design", "n8n", "MCP", "Voice AI", "ElevenLabs", "Conversation Design", "LLM Guardrails", "Model Routing", "Response Caching"],
   },
   {
     category: "AI Architecture",
