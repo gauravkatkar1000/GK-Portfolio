@@ -4,8 +4,8 @@ import { motion, type Variants } from "framer-motion";
 
 const AI_BULLETS = [
   "Improved a multi-tenant RAG chatbot on the Jombay.ai platform, and built out an AI voice agent platform now used by 3 clients.",
-  "Enterprise RAG chatbot: I found that changing tool definitions were breaking the prompt cache, and kept them the same across turns. That helped cut LLM cost by 30%.",
-  "AI voice agent platform: I proposed and built call resume. A dropped call continues the same attempt, which enforces the single-attempt rule and saves cost from repeated restarts.",
+  "Enterprise RAG chatbot: I found that tool definitions changing between turns broke the prompt cache, so I kept them the same. That helped cut LLM cost by 30%.",
+  "AI voice agent platform: I proposed and built call resume. A dropped call now continues the same attempt, which keeps the single-attempt rule and avoids paying for restarts.",
   "Built core parts of a workflow engine (400+ live pipelines, 20+ clients) and a data ingestion platform (1M+ records).",
   "Built client solutions for recruitment screening and succession planning.",
 ];

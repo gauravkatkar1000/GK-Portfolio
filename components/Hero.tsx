@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="max-w-[1180px] mx-auto px-6 md:px-12">
         <div>
           <p className="text-[11px] font-medium tracking-[0.2em] uppercase mb-6" style={{ color: "var(--muted)" }}>
-            Pune, India
+            Pune, India · Open to remote
           </p>
           <h1
             className="font-display font-black leading-[0.95] tracking-tight mb-6"

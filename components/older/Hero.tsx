@@ -45,7 +45,7 @@ export default function Hero() {
           className="text-[11px] font-medium tracking-[0.2em] uppercase mb-12"
           style={{ color: "var(--muted)" }}
         >
-          Pune, India · Available for AI roles
+          Pune, India · Open to remote · Available for AI roles
         </motion.p>
 
         {/* Name */}
