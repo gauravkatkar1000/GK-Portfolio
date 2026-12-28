@@ -67,7 +67,7 @@ export default function Experience() {
                 className="font-display font-bold mb-1.5"
                 style={{ fontSize: "clamp(22px, 2.5vw, 30px)", color: "var(--fg)" }}
               >
-                Senior Full Stack & AI Developer
+                Software Development Engineer 2 (SDE-2)
               </h3>
               <p className="text-sm" style={{ color: "var(--muted)" }}>Jombay · Pune, India</p>
             </div>

@@ -56,7 +56,7 @@ export default function About() {
           >
             {[
               { label: "Location",     value: "Pune, India" },
-              { label: "Current Role", value: "Senior Full Stack & AI Developer @ Jombay" },
+              { label: "Current Role", value: "SDE-2 @ Jombay" },
               { label: "Education",    value: "B.E. Computer Science, JSCOE Pune (2021)" },
               { label: "Email",        value: "gauravkatkar1000@gmail.com", href: "mailto:gauravkatkar1000@gmail.com" },
               { label: "Open to",      value: "AI Engineer (GenAI, RAG, Voice AI) roles" },
