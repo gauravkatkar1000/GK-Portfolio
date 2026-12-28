@@ -16,7 +16,6 @@ const DEV_BULLETS = [
   "Built assessment modules with face-detection proctoring, offline-first Realm caching and Zoom Video SDK sessions.",
   "Set up automated CI/CD pipelines for iOS and Android.",
   "Built async video interview and case study recording, with chunked uploads validated on the server.",
-  "Also built four Flutter apps on my own: two freelance, two personal.",
 ];
 
 function BulletList({ items }: { items: string[] }) {

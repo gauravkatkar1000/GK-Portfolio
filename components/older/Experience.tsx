@@ -14,7 +14,6 @@ const DEV_BULLETS = [
   "Built core features in two production Flutter apps with 10,000+ downloads each, on team codebases.",
   "Built assessment modules with face-detection proctoring, offline-first Realm caching and Zoom Video SDK sessions.",
   "Set up automated CI/CD pipelines for iOS and Android.",
-  "Also built four Flutter apps on my own: two freelance, two personal.",
 ];
 
 function BulletList({ items }: { items: string[] }) {

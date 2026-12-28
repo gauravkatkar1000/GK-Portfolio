@@ -41,6 +41,10 @@ export default function About() {
                 unreliable results, I <span style={{ color: "var(--fg)" }}>moved the calculation into server code</span>,
                 with the user&apos;s access rules applied, instead of adding more prompt instructions.
               </p>
+              <p>
+                Outside work, I&apos;ve built two personal Flutter apps. Before Jombay, I built two more as a freelancer
+                during college.
+              </p>
             </div>
           </motion.div>
 
