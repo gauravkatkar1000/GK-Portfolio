@@ -8,6 +8,7 @@ type Project = {
   subtitle: string | null;
   live: boolean;
   demo: string | null;
+  code?: string; // public repository
   description: string;
   details?: { label: string; text: string }[];
   visual?: string[];
@@ -107,19 +108,21 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
     projects: [
       {
         number: "05",
-        title: "AI Knowledge Base",
+        title: "DocProof",
         subtitle: "Live Demo",
         live: true,
-        demo: "https://ai-knowledge-base-gk1000.streamlit.app",
+        demo: "https://docproof-ai.vercel.app",
+        code: "https://github.com/gauravkatkar1000/docproof",
         description:
-          "A fully working RAG chatbot you can try right now. Ask it anything about AI, LLMs, RAG, or transformers — it retrieves the most relevant chunks from 7 Wikipedia articles using cosine similarity, then synthesises a cited answer via GPT-OSS 120B on Groq.",
+          "Ask questions about a set of documents and get answers that cite the passage they came from. Try the HR policy assistant, built on a made-up company's policies, or the onboarding assistant for new developers.",
         highlights: [
-          "GPT-OSS 120B on Groq for fast inference",
-          "Sentence Transformers (all-MiniLM-L6-v2) for local embeddings",
-          "Numpy vector store — no external DB required",
-          "Multi-turn chat with per-response source citations",
+          "Upload PDF, DOCX, Markdown or text; each project has its own documents and instructions",
+          "Vector search in Postgres with pgvector, reordered by Cohere Rerank",
+          "Says so when the documents don't cover a question",
+          "A test suite per project scores answers for correctness, invented facts and citations",
+          "Visitor rate limits, backup API keys, and tests run in CI on every push",
         ],
-        tags: ["RAG", "Groq", "GPT-OSS 120B", "Sentence Transformers", "Streamlit", "Python"],
+        tags: ["RAG", "FastAPI", "Postgres", "pgvector", "Gemini", "Cohere Rerank", "Next.js"],
       },
       {
         number: "06",
@@ -279,6 +282,11 @@ export function ProjectCards({ projects, heading: Heading }: { projects: Project
             <p className="text-sm leading-relaxed max-w-3xl mt-2" style={{ color: "var(--muted)" }}>{project.description}</p>
             {project.details && <CaseStudy project={project} />}
             {project.demo && <DemoLink href={project.demo} />}
+            {project.code && (
+              <a href={project.code} target="_blank" rel="noopener noreferrer" className="self-start mt-3 text-sm underline" style={{ color: "var(--accent)" }}>
+                View the code ↗
+              </a>
+            )}
             {project.demo && (
               <details className="mt-4 text-sm leading-relaxed">
                 <summary className="cursor-pointer" style={{ color: "var(--accent)" }}>How it works</summary>

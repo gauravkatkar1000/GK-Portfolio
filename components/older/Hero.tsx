@@ -111,7 +111,7 @@ export default function Hero() {
             View Work
           </a>
           <a
-            href="https://ai-knowledge-base-gk1000.streamlit.app"
+            href="https://docproof-ai.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm font-medium tracking-[0.1em] uppercase transition-colors duration-300"

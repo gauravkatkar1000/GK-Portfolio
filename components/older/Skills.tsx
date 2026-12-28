@@ -9,11 +9,11 @@ const GROUPS = [
   },
   {
     category: "AI Architecture",
-    items: ["RAG Pipelines", "Vector Databases", "Semantic Search", "Embedding Systems", "AWS RAG", "AWS Bedrock", "Amazon Titan Embeddings v2"],
+    items: ["RAG Pipelines", "Vector Databases", "Semantic Search", "Embedding Systems", "AWS RAG", "AWS Bedrock", "Amazon Titan Embeddings v2", "pgvector", "Reranking", "LLM Evaluation"],
   },
   {
     category: "Backend",
-    items: ["Python", "Ruby on Rails", "REST APIs", "MongoDB", "Redis", "Sidekiq", "WebRTC", "CI/CD Pipelines", "Clean Architecture"],
+    items: ["Python", "FastAPI", "PostgreSQL", "Ruby on Rails", "REST APIs", "MongoDB", "Redis", "Sidekiq", "WebRTC", "CI/CD Pipelines", "Clean Architecture"],
   },
   {
     category: "Frontend & Mobile",

@@ -5,7 +5,7 @@ const STATS = [
   { value: "10K+", label: "Downloads per mobile app" },
 ];
 
-const DEMO = "https://ai-knowledge-base-gk1000.streamlit.app";
+const DEMO = "https://docproof-ai.vercel.app";
 
 export default function Hero() {
   return (
