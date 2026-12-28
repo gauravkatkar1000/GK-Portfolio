@@ -14,7 +14,7 @@ export default function About() {
 
         <motion.div variants={fade} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <div className="section-label">
-            <span>03</span>
+            <span>04</span>
             <span>About</span>
           </div>
         </motion.div>
@@ -56,7 +56,7 @@ export default function About() {
               { label: "Current Role", value: "Senior Full Stack & AI Developer @ Jombay" },
               { label: "Education",    value: "B.E. Computer Science, JSCOE Pune (2021)" },
               { label: "Email",        value: "gauravkatkar1000@gmail.com", href: "mailto:gauravkatkar1000@gmail.com" },
-              { label: "Open to",      value: "AI Solutions Developer / GenAI Engineer roles" },
+              { label: "Open to",      value: "AI Engineer (GenAI, RAG, Voice AI) roles" },
             ].map((item) => (
               <div
                 key={item.label}

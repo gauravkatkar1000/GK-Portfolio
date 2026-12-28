@@ -4,7 +4,7 @@ import { motion, type Variants } from "framer-motion";
 import { ProjectCards, JOMBAY_PROJECTS } from "@/components/Projects";
 
 const AI_BULLETS = [
-  "Improve a multi-tenant RAG chatbot on the Jombay.ai platform, and built out an AI voice agent platform now used by multiple clients.",
+  "Improved a multi-tenant RAG chatbot on the Jombay.ai platform, and built out an AI voice agent platform now used by multiple clients.",
   "Cut LLM cost by 30% by fixing prompt-caching issues.",
   "Built core parts of a workflow engine (400+ live pipelines, 20+ clients) and a data ingestion platform (1M+ records).",
   "Built client solutions for recruitment screening and succession planning.",
@@ -45,7 +45,7 @@ export default function Experience() {
 
         <motion.div variants={fade} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <div className="section-label">
-            <span>01</span>
+            <span>02</span>
             <span>Experience</span>
           </div>
         </motion.div>

@@ -8,6 +8,7 @@ type Project = {
   subtitle: string | null;
   live: boolean;
   demo: string | null;
+  proof?: { text: string; href: string }; // shown on the card
   code?: string; // public repository
   description: string;
   details?: { label: string; text: string }[];
@@ -32,7 +33,7 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
           "The company's multi-tenant AI platform: a chatbot over company data, a workflow engine, data ingestion and dashboards, with each client's data and access rules kept separate.",
         details: [
           { label: "Problem", text: "Client companies need to question their own data, automate processes and bring in data from other systems, without one user or client seeing another's data." },
-          { label: "My role", text: "Improve the platform architecture, and built core parts of the workflow engine and data ingestion." },
+          { label: "My role", text: "Improved the platform architecture, and built core parts of the workflow engine and data ingestion." },
           { label: "Decisions", text: "Compute restricted totals on the server instead of asking the model to. Hand record lookups to a cheaper sub-agent behind a feature flag. Keep the tool definitions stable so prompt caching works." },
           { label: "Result", text: "400+ live pipelines across 20+ clients and 1M+ records synced. LLM cost cut by 30%." },
         ],
@@ -112,11 +113,15 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
         subtitle: "Live Demo",
         live: true,
         demo: "https://docproof-ai.vercel.app",
+        proof: {
+          text: "Tested on 50 questions across two projects: 48 passed in the latest runs. I tuned it on these same questions.",
+          href: "https://docproof-ai.vercel.app/#evals",
+        },
         code: "https://github.com/gauravkatkar1000/docproof",
         description:
           "Ask questions about a set of documents and get answers that cite the passage they came from. Try the HR policy assistant, built on a made-up company's policies, or the onboarding assistant for new developers.",
         highlights: [
-          "Upload PDF, DOCX, Markdown or text; each project has its own documents and instructions",
+          "Upload PDF, DOCX, Markdown or text; each project has its own documents and instructions (admin only in the demo)",
           "Vector search in Postgres with pgvector, reordered by Cohere Rerank",
           "Says so when the documents don't cover a question",
           "A test suite per project scores answers for correctness, invented facts and citations",
@@ -204,9 +209,8 @@ function DemoLink({ href }: { href: string }) {
 
 const [work, personal] = GROUPS;
 export const JOMBAY_PROJECTS = work.projects.filter((p) => p.details);
-// live demo first, then the internal tool, then the rest
+// the internal tool, then the rest; the live demo has its own section above
 const OTHER_PROJECTS = [
-  ...personal.projects.filter((p) => p.demo),
   ...work.projects.filter((p) => !p.details),
   ...personal.projects.filter((p) => !p.demo),
 ];
@@ -280,6 +284,12 @@ export function ProjectCards({ projects, heading: Heading }: { projects: Project
               <p className="text-[10px] tracking-[0.15em] uppercase mb-2" style={{ color: "var(--accent)" }}>{project.subtitle}</p>
             )}
             <p className="text-sm leading-relaxed max-w-3xl mt-2" style={{ color: "var(--muted)" }}>{project.description}</p>
+            {project.proof && (
+              <p className="text-sm leading-relaxed max-w-3xl mt-3">
+                {project.proof.text}{" "}
+                <a href={project.proof.href} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--accent)" }}>See the eval results ↗</a>
+              </p>
+            )}
             {project.details && <CaseStudy project={project} />}
             {project.demo && <DemoLink href={project.demo} />}
             {project.code && (
@@ -288,7 +298,7 @@ export function ProjectCards({ projects, heading: Heading }: { projects: Project
               </a>
             )}
             {project.demo && (
-              <details className="mt-4 text-sm leading-relaxed">
+              <details open className="mt-4 text-sm leading-relaxed">
                 <summary className="cursor-pointer" style={{ color: "var(--accent)" }}>How it works</summary>
                 <ul className="list-disc pl-4 pt-3 space-y-1.5" style={{ color: "var(--muted)" }}>
                   {project.highlights.map((h) => <li key={h}>{h}</li>)}
@@ -303,12 +313,28 @@ export function ProjectCards({ projects, heading: Heading }: { projects: Project
   );
 }
 
+const FEATURED = personal.projects.filter((p) => p.demo);
+
+export function Featured() {
+  return (
+    <section id="featured" className="py-20 md:py-28" style={{ borderTop: "1px solid var(--border)" }}>
+      <div className="max-w-[1180px] mx-auto px-6 md:px-12">
+        <div className="section-label">
+          <span>01</span>
+          <span>Featured Project</span>
+        </div>
+        <ProjectCards projects={FEATURED} heading="h3" />
+      </div>
+    </section>
+  );
+}
+
 export default function Projects() {
   return (
     <section id="projects" className="py-20 md:py-28" style={{ borderTop: "1px solid var(--border)" }}>
       <div className="max-w-[1180px] mx-auto px-6 md:px-12">
         <div className="section-label">
-          <span>02</span>
+          <span>03</span>
           <span>Other Work</span>
         </div>
         <ProjectCards projects={OTHER_PROJECTS} heading="h3" />

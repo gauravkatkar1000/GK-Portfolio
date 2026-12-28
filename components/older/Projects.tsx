@@ -8,6 +8,7 @@ type Project = {
   subtitle: string | null;
   live: boolean;
   demo: string | null;
+  proof?: { text: string; href: string }; // shown on the card
   description: string;
   details?: { label: string; text: string }[];
   highlights: string[];
@@ -114,10 +115,14 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
         subtitle: "Live Demo",
         live: true,
         demo: "https://docproof-ai.vercel.app",
+        proof: {
+          text: "Tested on 50 questions across two projects: 48 passed in the latest runs. I tuned it on these same questions.",
+          href: "https://docproof-ai.vercel.app/#evals",
+        },
         description:
           "Ask questions about a set of documents and get answers that cite the passage they came from. Try the HR policy assistant, built on a made-up company's policies, or the onboarding assistant for new developers.",
         highlights: [
-          "Upload PDF, DOCX, Markdown or text; each project has its own documents and instructions",
+          "Upload PDF, DOCX, Markdown or text; each project has its own documents and instructions (admin only in the demo)",
           "Vector search in Postgres with pgvector, reordered by Cohere Rerank",
           "Says so when the documents don't cover a question",
           "A test suite per project scores answers for correctness, invented facts and citations",
@@ -276,6 +281,13 @@ export default function Projects() {
                 >
                   {project.description}
                 </p>
+
+                {project.proof && (
+                  <p className="text-sm leading-relaxed max-w-3xl mb-6">
+                    {project.proof.text}{" "}
+                    <a href={project.proof.href} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--accent)" }}>See the eval results ↗</a>
+                  </p>
+                )}
 
                 {/* Case study */}
                 {project.details && (

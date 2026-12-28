@@ -21,13 +21,13 @@ export default function Hero() {
           >
             Gaurav <span className="italic" style={{ color: "var(--accent)" }}>Katkar</span>
           </h1>
-          <p className="text-lg md:text-xl mb-3">AI Solutions Developer · GenAI Engineer</p>
+          <p className="text-lg md:text-xl mb-3">AI Engineer (GenAI, RAG, Voice AI)</p>
           <p className="max-w-xl leading-relaxed mb-8" style={{ color: "var(--muted)" }}>
             I build AI products that companies use every day: chatbots that answer from their own data, voice agents that coach their teams, and workflows that automate routine work.
           </p>
           <div className="flex flex-wrap gap-3">
             <a
-              href="#experience"
+              href="#featured"
               className="rounded-md px-5 py-3 text-sm font-semibold"
               style={{ background: "var(--accent)", color: "var(--bg)" }}
             >

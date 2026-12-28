@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const ROLES = [
-  "AI Solutions Developer",
-  "GenAI Engineer",
+  "AI Engineer",
+  "GenAI & RAG Engineer",
   "Voice AI Engineer",
   "Multi-Agent Systems Builder",
 ];

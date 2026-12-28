@@ -14,7 +14,7 @@ export default function Contact() {
 
         <motion.div variants={fade} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <div className="section-label">
-            <span>05</span>
+            <span>06</span>
             <span>Contact</span>
           </div>
         </motion.div>
@@ -32,7 +32,7 @@ export default function Contact() {
               great.
             </h2>
             <p className="mt-8 text-sm leading-relaxed max-w-xs" style={{ color: "var(--muted)" }}>
-              Open to AI Solutions Developer and GenAI Engineer roles.
+              Open to AI Engineer roles in GenAI, RAG and voice AI.
               If you have an interesting problem that AI could solve, I&apos;d love to talk.
             </p>
           </motion.div>

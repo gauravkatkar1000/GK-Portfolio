@@ -3,7 +3,7 @@
 import { motion, type Variants } from "framer-motion";
 
 const AI_BULLETS = [
-  "Improve a multi-tenant RAG chatbot on the Jombay.ai platform, and built out an AI voice agent platform now used by 3 clients.",
+  "Improved a multi-tenant RAG chatbot on the Jombay.ai platform, and built out an AI voice agent platform now used by 3 clients.",
   "Cut LLM cost by 30% in a 20-message before-and-after test by fixing prompt-caching issues.",
   "Built core parts of a workflow engine (400+ live pipelines, 20+ clients) and a data ingestion platform (1M+ records).",
   "Built client solutions for recruitment screening and succession planning.",
