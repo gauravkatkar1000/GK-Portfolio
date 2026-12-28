@@ -14,7 +14,7 @@ export default function About() {
 
         <motion.div variants={fade} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <div className="section-label">
-            <span>04</span>
+            <span>03</span>
             <span>About</span>
           </div>
         </motion.div>
@@ -37,10 +37,9 @@ export default function About() {
                 agent tooling over MCP, and making LLM applications faster, cheaper and easier to debug.
               </p>
               <p>
-                I am particularly strong at identifying{" "}
-                <span style={{ color: "var(--fg)" }}>where AI adds real value versus where simpler
-                solutions suffice</span>{" "}
-                — and that judgement is what separates engineers who ship from those who over-engineer.
+                Not everything needs a model. When ranking questions such as top performers by average score gave
+                unreliable results, I <span style={{ color: "var(--fg)" }}>moved the calculation into server code</span>,
+                with the user&apos;s access rules applied, instead of adding more prompt instructions.
               </p>
             </div>
           </motion.div>

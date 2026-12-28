@@ -14,7 +14,7 @@ export default function Contact() {
 
         <motion.div variants={fade} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <div className="section-label">
-            <span>06</span>
+            <span>05</span>
             <span>Contact</span>
           </div>
         </motion.div>

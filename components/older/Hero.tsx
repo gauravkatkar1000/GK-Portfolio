@@ -150,10 +150,10 @@ export default function Hero() {
           style={{ borderTop: "1px solid var(--border)" }}
         >
           {[
-            { value: "5+",   label: "Years Experience" },
+            { value: "2+",   label: "Years building GenAI" },
             { value: "6",    label: "AI Systems Built" },
             { value: "400+", label: "Live Pipelines on Platform" },
-            { value: "8+",   label: "Assessment Modules" },
+            { value: "30%",  label: "LLM cost cut" },
           ].map((s) => (
             <div key={s.label}>
               <div

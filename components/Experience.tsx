@@ -5,7 +5,8 @@ import { ProjectCards, JOMBAY_PROJECTS } from "@/components/Projects";
 
 const AI_BULLETS = [
   "Improved a multi-tenant RAG chatbot on the Jombay.ai platform, and built out an AI voice agent platform now used by multiple clients.",
-  "Cut LLM cost by 30% by fixing prompt-caching issues.",
+  "Enterprise RAG chatbot: I found that changing tool definitions were breaking the prompt cache, and kept them the same across turns. That helped cut LLM cost by 30%.",
+  "AI voice agent platform: I proposed and built call resume. A dropped call continues the same attempt, which enforces the single-attempt rule and saves cost from repeated restarts.",
   "Built core parts of a workflow engine (400+ live pipelines, 20+ clients) and a data ingestion platform (1M+ records).",
   "Built client solutions for recruitment screening and succession planning.",
 ];
@@ -15,6 +16,7 @@ const DEV_BULLETS = [
   "Built assessment modules with face-detection proctoring, offline-first Realm caching and Zoom Video SDK sessions.",
   "Set up automated CI/CD pipelines for iOS and Android.",
   "Built async video interview and case study recording, with chunked uploads validated on the server.",
+  "Also built four Flutter apps on my own: two freelance, two personal.",
 ];
 
 function BulletList({ items }: { items: string[] }) {

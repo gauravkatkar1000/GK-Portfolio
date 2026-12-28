@@ -107,7 +107,7 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
     ],
   },
   {
-    heading: "Personal and freelance",
+    heading: "Personal",
     projects: [
       {
         number: "05",
@@ -129,50 +129,6 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
           "Visitor rate limits, backup API keys, and tests run in CI on every push",
         ],
         tags: ["RAG", "FastAPI", "Postgres", "pgvector", "Gemini", "Cohere Rerank", "Next.js"],
-      },
-      {
-        number: "06",
-        title: "Event Planning and Booking App",
-        subtitle: null,
-        live: false,
-        demo: null,
-        description:
-          "Freelance Flutter app, built on my own, to find vendors for weddings and other functions, check free dates, book and pay.",
-        highlights: [],
-        tags: ["Flutter", "Riverpod", "PayU"],
-      },
-      {
-        number: "07",
-        title: "Location-Based Dating App",
-        subtitle: null,
-        live: false,
-        demo: null,
-        description:
-          "Freelance Flutter app, built on my own, with check-in based nearby discovery, ghost mode, chat and subscriptions.",
-        highlights: [],
-        tags: ["Flutter", "Firebase", "RevenueCat"],
-      },
-      {
-        number: "08",
-        title: "Kundli Match",
-        subtitle: null,
-        live: false,
-        demo: null,
-        description:
-          "Personal offline Android app that reads a biodata photo or PDF and calculates a horoscope match score. In testing.",
-        highlights: [],
-        tags: ["Flutter", "ML Kit"],
-      },
-      {
-        number: "09",
-        title: "Fitness OS",
-        subtitle: null,
-        live: false,
-        demo: null,
-        description:
-          "Personal offline-first Android coaching app with rule-based workout and meal plans.",
-        highlights: [],
-        tags: ["Flutter", "Drift"],
       },
     ],
   },

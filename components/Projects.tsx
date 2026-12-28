@@ -69,6 +69,18 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
         tags: ["ElevenLabs", "Claude", "WebRTC", "Next.js", "TypeScript", "MCP"],
       },
       {
+        number: "04",
+        title: "Pre-sales Assistant",
+        subtitle: "Internal tool at Jombay",
+        wide: true,
+        live: false,
+        demo: null,
+        description:
+          "An internal tool that searches 200+ documents and past engagement data to suggest approach notes and pricing. 90%+ answer relevance in internal testing and about 60% less proposal preparation time.",
+        highlights: [],
+        tags: ["Claude", "RAG", "AWS Bedrock", "Ruby on Rails", "Next.js"],
+      },
+      {
         number: "03",
         title: "Jombay Mobile Apps",
         visual: ["Invite link", "Assessment on phone", "Local cache", "Sync to server"],
@@ -89,18 +101,6 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
           "Offline data and sync, push notifications and deep links",
         ],
         tags: ["Flutter", "Riverpod", "Realm", "Firebase", "Zoom Video SDK", "Branch.io"],
-      },
-      {
-        number: "04",
-        title: "Pre-sales Assistant",
-        subtitle: "Internal tool at Jombay",
-        wide: true,
-        live: false,
-        demo: null,
-        description:
-          "An internal tool that searches 200+ documents and past engagement data to suggest approach notes and pricing. 90%+ answer relevance in internal testing and about 60% less proposal preparation time.",
-        highlights: [],
-        tags: ["Claude", "RAG", "AWS Bedrock", "Ruby on Rails", "Next.js"],
       },
     ],
   },
@@ -128,50 +128,6 @@ const GROUPS: { heading: string; projects: Project[] }[] = [
           "Visitor rate limits, backup API keys, and tests run in CI on every push",
         ],
         tags: ["RAG", "FastAPI", "Postgres", "pgvector", "Gemini", "Cohere Rerank", "Next.js"],
-      },
-      {
-        number: "06",
-        title: "Event Planning and Booking App",
-        subtitle: "Freelance work during college",
-        live: false,
-        demo: null,
-        description:
-          "Flutter app, built on my own, to find vendors for weddings and other functions, check free dates, book and pay.",
-        highlights: [],
-        tags: ["Flutter", "Riverpod", "PayU"],
-      },
-      {
-        number: "07",
-        title: "Location-Based Dating App",
-        subtitle: "Freelance work during college",
-        live: false,
-        demo: null,
-        description:
-          "Flutter app, built on my own, with check-in based nearby discovery, ghost mode, chat and subscriptions.",
-        highlights: [],
-        tags: ["Flutter", "Firebase", "RevenueCat"],
-      },
-      {
-        number: "08",
-        title: "Kundli Match",
-        subtitle: null,
-        live: false,
-        demo: null,
-        description:
-          "Personal offline Android app that reads a biodata photo or PDF and calculates a horoscope match score. In testing.",
-        highlights: [],
-        tags: ["Flutter", "ML Kit"],
-      },
-      {
-        number: "09",
-        title: "Fitness OS",
-        subtitle: null,
-        live: false,
-        demo: null,
-        description:
-          "Personal offline-first Android coaching app with rule-based workout and meal plans.",
-        highlights: [],
-        tags: ["Flutter", "Drift"],
       },
     ],
   },
@@ -208,13 +164,7 @@ function DemoLink({ href }: { href: string }) {
 }
 
 const [work, personal] = GROUPS;
-export const JOMBAY_PROJECTS = work.projects.filter((p) => p.details);
-// the internal tool, then the rest; the live demo has its own section above
-const OTHER_PROJECTS = [
-  ...work.projects.filter((p) => !p.details),
-  ...personal.projects.filter((p) => !p.demo),
-];
-
+export const JOMBAY_PROJECTS = work.projects.filter((p) => p.details || p.wide);
 function CaseStudy({ project }: { project: Project }) {
   const main = project.details?.filter((d) => d.label !== "Decisions") ?? [];
   const decisions = project.details?.find((d) => d.label === "Decisions");
@@ -324,20 +274,6 @@ export function Featured() {
           <span>Featured Project</span>
         </div>
         <ProjectCards projects={FEATURED} heading="h3" />
-      </div>
-    </section>
-  );
-}
-
-export default function Projects() {
-  return (
-    <section id="projects" className="py-20 md:py-28" style={{ borderTop: "1px solid var(--border)" }}>
-      <div className="max-w-[1180px] mx-auto px-6 md:px-12">
-        <div className="section-label">
-          <span>03</span>
-          <span>Other Work</span>
-        </div>
-        <ProjectCards projects={OTHER_PROJECTS} heading="h3" />
       </div>
     </section>
   );

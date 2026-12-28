@@ -1,8 +1,8 @@
 const STATS = [
-  { value: "5+",   label: "Years in software" },
+  { value: "2+",   label: "Years building GenAI" },
   { value: "400+", label: "Live pipelines on platform" },
   { value: "1M+",  label: "Records synced on platform" },
-  { value: "10K+", label: "Downloads per mobile app" },
+  { value: "30%",  label: "LLM cost cut" },
 ];
 
 const DEMO = "https://docproof-ai.vercel.app";
